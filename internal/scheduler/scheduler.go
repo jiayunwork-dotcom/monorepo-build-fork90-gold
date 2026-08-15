@@ -1467,7 +1467,7 @@ func CompareSchedules(original, new *SavedSchedule) *CompareResult {
 		result.MakespanDiffPercent = float64(result.MakespanDiff) / float64(original.Makespan) * 100
 	}
 
-	result.IsFaster = result.MakespanDiff <= 0
+	result.IsFaster = result.MakespanDiff < 0
 
 	origCP := make(map[string]bool)
 	for _, cp := range original.CriticalPaths {
